@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-11-18T12:56:19",
-  "kb_sha256": "91f1b65058a5ca5b",
+  "built_at": "2026-11-30T17:54:50",
+  "kb_sha256": "664e5dfd5d805570",
   "n_chunks": 826,
   "embedder": "lsa-tfidf-svd",
   "router": {
@@ -11,9 +11,9 @@
   },
   "holdout_size": 0,
   "config": {
-    "dataset_dir": "/home/claude/servewell-agent/dataset",
-    "artifacts_dir": "/home/claude/servewell-agent/artifacts",
-    "runs_dir": "/home/claude/servewell-agent/runs",
+    "dataset_dir": "D:\\phData\\servewell-it-support-agent\\dataset",
+    "artifacts_dir": "D:\\phData\\servewell-it-support-agent\\artifacts",
+    "runs_dir": "D:\\phData\\servewell-it-support-agent\\runs",
     "chunk_max_words": 220,
     "chunk_overlap_words": 40,
     "embedding_backend": "auto",
@@ -35,5 +35,5 @@
     "prompt_version": "guidance-v3",
     "policy_version": "action-policy-v2"
   },
-  "seconds": 3.4
+  "seconds": 2.7
 }

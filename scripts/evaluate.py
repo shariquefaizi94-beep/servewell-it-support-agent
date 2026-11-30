@@ -20,6 +20,11 @@ What it measures (and why)
 """
 from __future__ import annotations
 
+import sys
+for _s in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252
+    if hasattr(_s, 'reconfigure'):
+        _s.reconfigure(encoding='utf-8', errors='replace')
+
 import json
 import random
 import statistics
@@ -73,7 +78,7 @@ CHAOS_SPEC = {
 
 def load():
     ds = DataService()
-    labels = json.loads((SETTINGS.dataset_dir / "labels" / "train_labels.json").read_text())
+    labels = json.loads((SETTINGS.dataset_dir / "labels" / "train_labels.json").read_text(encoding="utf-8"))
     labels = [l for l in labels if ds.get_ticket(l["ticket_id"])]
     return ds, labels
 
@@ -156,7 +161,7 @@ def eval_routing(ds, labels, index):
     res["errors_sample"] = errors[:25]
 
     # fixed hold-out (artifacts from train.py --holdout 0.2)
-    split = json.loads((SETTINGS.artifacts_dir / "split.json").read_text()) if (SETTINGS.artifacts_dir / "split.json").exists() else {}
+    split = json.loads((SETTINGS.artifacts_dir / "split.json").read_text(encoding="utf-8")) if (SETTINGS.artifacts_dir / "split.json").exists() else {}
     if split.get("holdout"):
         suite = SupportAgentSuite(data=ds, index=index, persist=False, use_llm=False)
         ho = set(split["holdout"])
@@ -210,7 +215,7 @@ def eval_retrieval(ds, labels, index, results_by_id):
 # ------------------------------------------------------------ chaos/fresh
 def eval_chaos(ds, suite):
     import csv
-    rows = list(csv.DictReader(open(SETTINGS.dataset_dir / "tickets" / "train_index.csv")))
+    rows = list(csv.DictReader(open(SETTINGS.dataset_dir / "tickets" / "train_index.csv", encoding="utf-8")))
     per = defaultdict(lambda: [0, 0])
     detail = []
     for row in rows:
@@ -249,7 +254,7 @@ def check(r, name):
 
 def eval_fresh(suite):
     from sw_agent.io import load_tickets
-    exp = json.loads((ROOT / "samples" / "new_tickets_expected.json").read_text())
+    exp = json.loads((ROOT / "samples" / "new_tickets_expected.json").read_text(encoding="utf-8"))
     rows = []
     for t in load_tickets(ROOT / "samples" / "new_tickets"):
         e = exp.get(t["ticket_id"], {})
@@ -432,9 +437,9 @@ def main():
            "retrieval": retrieval, "chaos": chaos, "fresh": fresh, "grounding": grounding,
            "latency_ms": {"p50": round(statistics.median(lat), 1), "p95": round(lat[int(0.95 * len(lat)) - 1], 1)},
            "config": SETTINGS.as_dict(), "seconds": round(time.time() - t0, 1)}
-    (OUT / "results.json").write_text(json.dumps(res, indent=2, default=str))
+    (OUT / "results.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
     charts(res)
-    (OUT / "REPORT.md").write_text(report(res))
+    (OUT / "REPORT.md").write_text(report(res), encoding="utf-8")
     P = routing["pipeline_cv5"]
     print(f"\nRouting CV acc {P['accuracy']:.3f}  L2 recall {P['l2_recall']:.3f}  "
           f"| hold-out acc {routing.get('pipeline_holdout20', {}).get('accuracy')}")

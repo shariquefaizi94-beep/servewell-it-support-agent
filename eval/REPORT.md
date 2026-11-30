@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-11-18 12:52 · embedder `lsa-tfidf-svd` · generator `extractive` · threshold 0.25
+Generated 2026-11-30 17:54 · embedder `lsa-tfidf-svd` · generator `extractive` · threshold 0.25
 
 ## 1. Routing (L1-guided vs L2-escalation)
 
@@ -80,7 +80,7 @@ Validator stress test on 150 real steps: fabricated step caught **99%**, invente
 
 ## 6. Latency
 
-End-to-end per ticket (laptop CPU, no LLM): p50 **66.7 ms**, p95 **103.8 ms**.
+End-to-end per ticket (laptop CPU, no LLM): p50 **64.2 ms**, p95 **99.4 ms**.
 
 ## 7. Routing errors (sample)
 

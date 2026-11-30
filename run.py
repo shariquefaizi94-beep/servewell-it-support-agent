@@ -11,6 +11,11 @@ Examples
 """
 from __future__ import annotations
 
+import sys
+for _s in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252
+    if hasattr(_s, 'reconfigure'):
+        _s.reconfigure(encoding='utf-8', errors='replace')
+
 import argparse
 import csv
 import json
@@ -115,7 +120,7 @@ def cmd_batch(a, suite: SupportAgentSuite):
     (out / "results").mkdir(parents=True, exist_ok=True)
     labels = {}
     if a.labels:
-        labels = {l["ticket_id"]: l for l in json.loads(Path(a.labels).read_text())}
+        labels = {l["ticket_id"]: l for l in json.loads(Path(a.labels).read_text(encoding="utf-8"))}
     rows, errors = [], 0
     for t in tickets:
         try:
@@ -124,7 +129,7 @@ def cmd_batch(a, suite: SupportAgentSuite):
             errors += 1
             rows.append({"ticket_id": t.get("ticket_id"), "route": "ERROR", "error": repr(e)[:200]})
             continue
-        (out / "results" / f"{r.ticket_id}.json").write_text(json.dumps(result_to_dict(r), indent=2, default=str))
+        (out / "results" / f"{r.ticket_id}.json").write_text(json.dumps(result_to_dict(r), indent=2, default=str), encoding="utf-8")
         lab = labels.get(r.ticket_id, {})
         rows.append({"ticket_id": r.ticket_id, "route": r.triage.route.value, "confidence": r.triage.confidence,
                      "p_l2": r.triage.escalation_probability, "human_review": r.triage.needs_human_review,
@@ -134,7 +139,7 @@ def cmd_batch(a, suite: SupportAgentSuite):
                      "actions": ";".join(f"{x.name}:{x.decision}" for x in r.actions), "latency_ms": r.latency_ms,
                      "label_route": lab.get("correct_routing", ""),
                      "label_primary_kb": (lab.get("relevant_kb_docs") or [""])[0]})
-    with open(out / "summary.csv", "w", newline="") as f:
+    with open(out / "summary.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=sorted({k for r in rows for k in r}))
         w.writeheader(); w.writerows(rows)
     dist = Counter(r["route"] for r in rows)

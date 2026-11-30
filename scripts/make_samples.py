@@ -102,6 +102,6 @@ EXPECTED = {
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for t in TICKETS:
-        (OUT / f"{t['ticket_id']}.json").write_text(json.dumps(t, indent=2))
-    (OUT.parent / "new_tickets_expected.json").write_text(json.dumps(EXPECTED, indent=2))
+        (OUT / f"{t['ticket_id']}.json").write_text(json.dumps(t, indent=2), encoding="utf-8")
+    (OUT.parent / "new_tickets_expected.json").write_text(json.dumps(EXPECTED, indent=2), encoding="utf-8")
     print(f"wrote {len(TICKETS)} tickets to {OUT}")

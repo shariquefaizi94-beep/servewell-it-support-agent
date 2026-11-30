@@ -8,6 +8,11 @@ config and CV metrics — the model registry entry for this POC.
 """
 from __future__ import annotations
 
+import sys
+for _s in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252
+    if hasattr(_s, 'reconfigure'):
+        _s.reconfigure(encoding='utf-8', errors='replace')
+
 import argparse
 import hashlib
 import json
@@ -30,7 +35,7 @@ from sw_agent.schemas import Ticket  # noqa: E402
 
 
 def load_labelled(ds: DataService):
-    labels = json.loads((SETTINGS.dataset_dir / "labels" / "train_labels.json").read_text())
+    labels = json.loads((SETTINGS.dataset_dir / "labels" / "train_labels.json").read_text(encoding="utf-8"))
     tickets = [ds.get_ticket(l["ticket_id"]) for l in labels]
     keep = [(t, l) for t, l in zip(tickets, labels) if t is not None]
     return [t for t, _ in keep], [l for _, l in keep]
@@ -65,7 +70,7 @@ def main():
     ds = DataService()
     raw, labels = load_labelled(ds)
     tr_ids, te_ids = split_ids(labels, args.holdout)
-    (art / "split.json").write_text(json.dumps({"train": tr_ids, "holdout": te_ids}, indent=1))
+    (art / "split.json").write_text(json.dumps({"train": tr_ids, "holdout": te_ids}, indent=1), encoding="utf-8")
     trs = set(tr_ids)
     raw_tr = [t for t in raw if t["ticket_id"] in trs]
     lab_tr = [l for l in labels if l["ticket_id"] in trs]
@@ -99,7 +104,7 @@ def main():
     manifest = {"built_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "kb_sha256": h.hexdigest()[:16],
                 "n_chunks": len(idx.chunks), "embedder": idx.embedder.name, "router": model.meta,
                 "holdout_size": len(te_ids), "config": SETTINGS.as_dict(), "seconds": round(time.time() - t0, 1)}
-    (art / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    (art / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"✓ artifacts written to {art}  ({manifest['seconds']}s)")
 
 
