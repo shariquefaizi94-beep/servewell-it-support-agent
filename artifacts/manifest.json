@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-30T17:54:50",
+  "built_at": "2026-11-30T18:03:00",
   "kb_sha256": "664e5dfd5d805570",
   "n_chunks": 826,
   "embedder": "lsa-tfidf-svd",
@@ -35,5 +35,5 @@
     "prompt_version": "guidance-v3",
     "policy_version": "action-policy-v2"
   },
-  "seconds": 2.7
+  "seconds": 2.6
 }

@@ -1,4 +1,9 @@
+# On Windows, python3 is usually the Microsoft Store stub; use python there.
+ifeq ($(OS),Windows_NT)
+PY ?= python
+else
 PY ?= python3
+endif
 
 setup:            ## install dependencies
 	$(PY) -m pip install -r requirements.txt
