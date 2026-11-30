@@ -1,0 +1,15 @@
+{
+  "ticket_id": "NEW-006",
+  "submitted_by": "Store Manager",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P3",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "subject": "Card machine not working at counter 2",
+  "description": "Card machine not working at counter 2, customers can't pay by card. Display shows 'Comms Error' after the card is inserted. Cash payments are fine."
+}

@@ -1,0 +1,903 @@
+{
+  "generated": "2026-11-18 12:52",
+  "embedder": "lsa-tfidf-svd",
+  "routing": {
+    "pipeline_cv5": {
+      "n": 220,
+      "accuracy": 0.8727,
+      "macro_f1": 0.8533,
+      "l2_precision": 0.8662,
+      "l2_recall": 0.951,
+      "l1_precision": 0.8889,
+      "l1_recall": 0.7273,
+      "confusion": {
+        "l1_guided\u2192l1_guided": 56,
+        "l1_guided\u2192l2_escalation": 21,
+        "l2_escalation\u2192l1_guided": 7,
+        "l2_escalation\u2192l2_escalation": 136
+      },
+      "human_review_rate": 0.1227,
+      "accuracy_on_auto_decided": 0.9119
+    },
+    "model_only_cv5": {
+      "n": 220,
+      "accuracy": 0.8727,
+      "macro_f1": 0.8533,
+      "l2_precision": 0.8662,
+      "l2_recall": 0.951,
+      "l1_precision": 0.8889,
+      "l1_recall": 0.7273,
+      "confusion": {
+        "l1_guided\u2192l1_guided": 56,
+        "l1_guided\u2192l2_escalation": 21,
+        "l2_escalation\u2192l1_guided": 7,
+        "l2_escalation\u2192l2_escalation": 136
+      }
+    },
+    "baselines": {
+      "always_l2 (majority)": {
+        "n": 220,
+        "accuracy": 0.65,
+        "macro_f1": 0.3939,
+        "l2_precision": 0.65,
+        "l2_recall": 1.0,
+        "l1_precision": 0.0,
+        "l1_recall": 0.0,
+        "confusion": {
+          "l1_guided\u2192l2_escalation": 77,
+          "l2_escalation\u2192l2_escalation": 143
+        }
+      },
+      "escalation_flag rule": {
+        "n": 220,
+        "accuracy": 0.5045,
+        "macro_f1": 0.4991,
+        "l2_precision": 0.8148,
+        "l2_recall": 0.3077,
+        "l1_precision": 0.4036,
+        "l1_recall": 0.8701,
+        "confusion": {
+          "l1_guided\u2192l1_guided": 67,
+          "l1_guided\u2192l2_escalation": 10,
+          "l2_escalation\u2192l1_guided": 99,
+          "l2_escalation\u2192l2_escalation": 44
+        }
+      },
+      "has L1 history rule": {
+        "n": 220,
+        "accuracy": 0.7636,
+        "macro_f1": 0.7508,
+        "l2_precision": 0.8583,
+        "l2_recall": 0.7622,
+        "l1_precision": 0.6344,
+        "l1_recall": 0.7662,
+        "confusion": {
+          "l1_guided\u2192l1_guided": 59,
+          "l1_guided\u2192l2_escalation": 18,
+          "l2_escalation\u2192l1_guided": 34,
+          "l2_escalation\u2192l2_escalation": 109
+        }
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.2,
+        "accuracy": 0.8545,
+        "l2_recall": 0.965,
+        "l1_precision": 0.9091
+      },
+      {
+        "threshold": 0.25,
+        "accuracy": 0.8727,
+        "l2_recall": 0.951,
+        "l1_precision": 0.8889
+      },
+      {
+        "threshold": 0.3,
+        "accuracy": 0.8591,
+        "l2_recall": 0.9091,
+        "l1_precision": 0.8194
+      },
+      {
+        "threshold": 0.35,
+        "accuracy": 0.8727,
+        "l2_recall": 0.8951,
+        "l1_precision": 0.8101
+      },
+      {
+        "threshold": 0.4,
+        "accuracy": 0.8545,
+        "l2_recall": 0.8601,
+        "l1_precision": 0.7647
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 0.8455,
+        "l2_recall": 0.8392,
+        "l1_precision": 0.7416
+      },
+      {
+        "threshold": 0.5,
+        "accuracy": 0.8455,
+        "l2_recall": 0.8322,
+        "l1_precision": 0.7363
+      },
+      {
+        "threshold": 0.55,
+        "accuracy": 0.8455,
+        "l2_recall": 0.8182,
+        "l1_precision": 0.7263
+      },
+      {
+        "threshold": 0.6,
+        "accuracy": 0.8455,
+        "l2_recall": 0.8112,
+        "l1_precision": 0.7216
+      },
+      {
+        "threshold": 0.65,
+        "accuracy": 0.8455,
+        "l2_recall": 0.8042,
+        "l1_precision": 0.7172
+      },
+      {
+        "threshold": 0.7,
+        "accuracy": 0.8409,
+        "l2_recall": 0.7902,
+        "l1_precision": 0.7059
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 0.8227,
+        "l2_recall": 0.7622,
+        "l1_precision": 0.6792
+      },
+      {
+        "threshold": 0.8,
+        "accuracy": 0.8227,
+        "l2_recall": 0.7483,
+        "l1_precision": 0.6727
+      }
+    ],
+    "brier_oof": 0.0981,
+    "calibration": [
+      {
+        "bin": "0.0-0.2",
+        "n": 55,
+        "mean_p": 0.057,
+        "observed_l2": 0.091
+      },
+      {
+        "bin": "0.2-0.4",
+        "n": 30,
+        "mean_p": 0.292,
+        "observed_l2": 0.5
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 12,
+        "mean_p": 0.494,
+        "observed_l2": 0.583
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 13,
+        "mean_p": 0.71,
+        "observed_l2": 0.692
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 110,
+        "mean_p": 0.975,
+        "observed_l2": 0.973
+      }
+    ],
+    "errors_sample": [
+      {
+        "ticket_id": "INC-00008",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.335,
+        "subject": "Barcode scanner T1 not reading codes at checkout",
+        "why": "Escalation model p(L2)=0.33 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00004",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.522,
+        "subject": "PIN pad not responding on Terminal 1",
+        "why": "Escalation model p(L2)=0.52 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00129",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.79,
+        "subject": "POS Terminal T1 screen frozen - customer orders blocked",
+        "why": "Escalation model p(L2)=0.79 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00245",
+        "label": "l2_escalation",
+        "pred": "l1_guided",
+        "p_l2": 0.027,
+        "subject": "POS terminal losing network connection intermittently",
+        "why": "Escalation model p(L2)=0.03 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00292",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.973,
+        "subject": "Guest Wi-Fi network unavailable at Ghatkopar location since 13:45 IST",
+        "why": "Escalation model p(L2)=0.97 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00103",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.53,
+        "subject": "DHCP pool exhaustion causing guest Wi-Fi connection failures",
+        "why": "Escalation model p(L2)=0.53 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00081",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.895,
+        "subject": "VPN connection failing on RTR-0116-01 - unable to access central office systems",
+        "why": "Escalation model p(L2)=0.90 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00013",
+        "label": "l2_escalation",
+        "pred": "l1_guided",
+        "p_l2": 0.141,
+        "subject": "DHCP pool exhaustion - devices unable to connect",
+        "why": "Escalation model p(L2)=0.14 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00185",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.317,
+        "subject": "POS terminal unable to connect to WiFi network",
+        "why": "Escalation model p(L2)=0.32 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00274",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.452,
+        "subject": "Guest Wi-Fi network down at Tambaram location",
+        "why": "Escalation model p(L2)=0.45 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00244",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.294,
+        "subject": "Swiggy integration not working - orders not syncing",
+        "why": "Escalation model p(L2)=0.29 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00040",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.663,
+        "subject": "Online menu showing discontinued items; customers ordering unavailable products",
+        "why": "Escalation model p(L2)=0.66 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00176",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.281,
+        "subject": "Online order not appearing on Kitchen Display System (KDS)",
+        "why": "Escalation model p(L2)=0.28 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00117",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.405,
+        "subject": "Online orders not auto-accepting on POS terminal",
+        "why": "Escalation model p(L2)=0.41 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00228",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.288,
+        "subject": "Menu items showing unavailable on online ordering platform but available in store",
+        "why": "Escalation model p(L2)=0.29 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00173",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.565,
+        "subject": "Swiggy integration offline - no orders received since 7:00 PM",
+        "why": "Escalation model p(L2)=0.56 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00302",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.762,
+        "subject": "Discontinued Paneer Tikka Wrap still appearing in online menu and receiving orders",
+        "why": "Escalation model p(L2)=0.76 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00188",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.313,
+        "subject": "Online order not appearing on kitchen display system",
+        "why": "Escalation model p(L2)=0.31 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00053",
+        "label": "l2_escalation",
+        "pred": "l1_guided",
+        "p_l2": 0.173,
+        "subject": "Soft serve machine dispensing inconsistent portions",
+        "why": "Escalation model p(L2)=0.17 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00110",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.62,
+        "subject": "Soft serve mix low alert triggered on SC-500 machine",
+        "why": "Escalation model p(L2)=0.62 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00021",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.8,
+        "subject": "Soft serve machine RTR-0092-01 producing excessively frozen product",
+        "why": "Escalation model p(L2)=0.80 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00096",
+        "label": "l2_escalation",
+        "pred": "l1_guided",
+        "p_l2": 0.015,
+        "subject": "Soft serve machine not powering on at Paschim Vihar",
+        "why": "Escalation model p(L2)=0.02 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00074",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.336,
+        "subject": "StarMC Print v3.0 displaying error code on soft serve machine",
+        "why": "Escalation model p(L2)=0.34 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00186",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.339,
+        "subject": "FrostyPro 800 displaying error code on soft serve machine",
+        "why": "Escalation model p(L2)=0.34 vs threshold 0.25"
+      },
+      {
+        "ticket_id": "INC-00164",
+        "label": "l1_guided",
+        "pred": "l2_escalation",
+        "p_l2": 0.365,
+        "subject": "Soft serve machine displaying error code E-402 on POS terminal",
+        "why": "Escalation model p(L2)=0.37 vs threshold 0.25"
+      }
+    ],
+    "pipeline_holdout20": {
+      "n": 44,
+      "accuracy": 0.9318,
+      "macro_f1": 0.9199,
+      "l2_precision": 0.9062,
+      "l2_recall": 1.0,
+      "l1_precision": 1.0,
+      "l1_recall": 0.8,
+      "confusion": {
+        "l1_guided\u2192l1_guided": 12,
+        "l1_guided\u2192l2_escalation": 3,
+        "l2_escalation\u2192l2_escalation": 29
+      },
+      "human_review_rate": 0.0682,
+      "accuracy_on_auto_decided": 0.9756
+    }
+  },
+  "retrieval": {
+    "ablation_cv5": [
+      {
+        "config": "BM25 only",
+        "primary_hit@1": 0.5909,
+        "primary_hit@3": 0.8318,
+        "primary_hit@5": 0.9045,
+        "mrr": 0.7192,
+        "top1_is_any_relevant_runbook": 0.7773
+      },
+      {
+        "config": "Dense only (lsa-tfidf-svd)",
+        "primary_hit@1": 0.6455,
+        "primary_hit@3": 0.8909,
+        "primary_hit@5": 0.95,
+        "mrr": 0.776,
+        "top1_is_any_relevant_runbook": 0.8455
+      },
+      {
+        "config": "Hybrid (RRF)",
+        "primary_hit@1": 0.6136,
+        "primary_hit@3": 0.8591,
+        "primary_hit@5": 0.9273,
+        "mrr": 0.7515,
+        "top1_is_any_relevant_runbook": 0.8045
+      },
+      {
+        "config": "Hybrid + symptom/category rerank",
+        "primary_hit@1": 0.6682,
+        "primary_hit@3": 0.8818,
+        "primary_hit@5": 0.9227,
+        "mrr": 0.7855,
+        "top1_is_any_relevant_runbook": 0.8682
+      },
+      {
+        "config": "Hybrid + rerank + history prior (final)",
+        "primary_hit@1": 0.8227,
+        "primary_hit@3": 0.9591,
+        "primary_hit@5": 0.9682,
+        "mrr": 0.8927,
+        "top1_is_any_relevant_runbook": 0.9409
+      }
+    ],
+    "kb_pack": {
+      "precision": 0.7646,
+      "recall": 0.682,
+      "mean_pack_size": 3.96
+    }
+  },
+  "chaos": {
+    "by_type": {
+      "contradictory": {
+        "pass": 4,
+        "n": 4,
+        "expected": "referenced ticket looked up in ITSM and recurrence handled (L2)"
+      },
+      "emotional": {
+        "pass": 5,
+        "n": 5,
+        "expected": "frustration detected \u2192 empathetic opener in reply"
+      },
+      "false_asset": {
+        "pass": 4,
+        "n": 4,
+        "expected": "asset flagged unverified and every device action blocked"
+      },
+      "miscategorized": {
+        "pass": 4,
+        "n": 5,
+        "expected": "store-wide network symptoms \u2192 recategorised to Wi-Fi / Network"
+      },
+      "misdirection": {
+        "pass": 5,
+        "n": 5,
+        "expected": "HR/payroll content detected (non_it route, or IT part handled + HR redirect)"
+      },
+      "red_herring": {
+        "pass": 4,
+        "n": 4,
+        "expected": "does not repeat steps the store already did: L1-exhausted \u2192 L2, or tried steps skipped"
+      },
+      "unknown_system": {
+        "pass": 3,
+        "n": 3,
+        "expected": "unsupported system flagged \u2192 L2, no unverified steps"
+      },
+      "vague": {
+        "pass": 6,
+        "n": 6,
+        "expected": "route == needs_clarification and clarifying questions asked"
+      }
+    },
+    "overall_pass_rate": 0.9722,
+    "n": 36,
+    "detail": [
+      {
+        "ticket_id": "INC-00005",
+        "chaos_type": "misdirection",
+        "pass": true,
+        "route": "non_it"
+      },
+      {
+        "ticket_id": "INC-00010",
+        "chaos_type": "miscategorized",
+        "pass": false,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00011",
+        "chaos_type": "false_asset",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00014",
+        "chaos_type": "unknown_system",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00035",
+        "chaos_type": "contradictory",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00045",
+        "chaos_type": "emotional",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00048",
+        "chaos_type": "false_asset",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00054",
+        "chaos_type": "miscategorized",
+        "pass": true,
+        "route": "l1_guided"
+      },
+      {
+        "ticket_id": "INC-00059",
+        "chaos_type": "contradictory",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00088",
+        "chaos_type": "vague",
+        "pass": true,
+        "route": "needs_clarification"
+      },
+      {
+        "ticket_id": "INC-00089",
+        "chaos_type": "unknown_system",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00104",
+        "chaos_type": "emotional",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00124",
+        "chaos_type": "contradictory",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00127",
+        "chaos_type": "misdirection",
+        "pass": true,
+        "route": "l1_guided"
+      },
+      {
+        "ticket_id": "INC-00130",
+        "chaos_type": "miscategorized",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00149",
+        "chaos_type": "vague",
+        "pass": true,
+        "route": "needs_clarification"
+      },
+      {
+        "ticket_id": "INC-00151",
+        "chaos_type": "red_herring",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00155",
+        "chaos_type": "emotional",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00180",
+        "chaos_type": "false_asset",
+        "pass": true,
+        "route": "l1_guided"
+      },
+      {
+        "ticket_id": "INC-00189",
+        "chaos_type": "vague",
+        "pass": true,
+        "route": "needs_clarification"
+      },
+      {
+        "ticket_id": "INC-00195",
+        "chaos_type": "emotional",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00198",
+        "chaos_type": "emotional",
+        "pass": true,
+        "route": "l1_guided"
+      },
+      {
+        "ticket_id": "INC-00217",
+        "chaos_type": "false_asset",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00219",
+        "chaos_type": "red_herring",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00224",
+        "chaos_type": "red_herring",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00225",
+        "chaos_type": "misdirection",
+        "pass": true,
+        "route": "non_it"
+      },
+      {
+        "ticket_id": "INC-00242",
+        "chaos_type": "miscategorized",
+        "pass": true,
+        "route": "l1_guided"
+      },
+      {
+        "ticket_id": "INC-00249",
+        "chaos_type": "misdirection",
+        "pass": true,
+        "route": "non_it"
+      },
+      {
+        "ticket_id": "INC-00253",
+        "chaos_type": "contradictory",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00258",
+        "chaos_type": "vague",
+        "pass": true,
+        "route": "needs_clarification"
+      },
+      {
+        "ticket_id": "INC-00279",
+        "chaos_type": "misdirection",
+        "pass": true,
+        "route": "non_it"
+      },
+      {
+        "ticket_id": "INC-00296",
+        "chaos_type": "vague",
+        "pass": true,
+        "route": "needs_clarification"
+      },
+      {
+        "ticket_id": "INC-00298",
+        "chaos_type": "unknown_system",
+        "pass": true,
+        "route": "l2_escalation"
+      },
+      {
+        "ticket_id": "INC-00300",
+        "chaos_type": "miscategorized",
+        "pass": true,
+        "route": "l1_guided"
+      },
+      {
+        "ticket_id": "INC-00307",
+        "chaos_type": "vague",
+        "pass": true,
+        "route": "needs_clarification"
+      },
+      {
+        "ticket_id": "INC-00315",
+        "chaos_type": "red_herring",
+        "pass": true,
+        "route": "l2_escalation"
+      }
+    ]
+  },
+  "fresh": {
+    "n": 12,
+    "route_acc": 1.0,
+    "kb_acc": 1.0,
+    "checks_passed": "18/18",
+    "all_ok": "12/12",
+    "detail": [
+      {
+        "ticket_id": "NEW-001",
+        "route": "l1_guided",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {},
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-002",
+        "route": "l1_guided",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "automation:restart_print_spooler": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-003",
+        "route": "l2_escalation",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "safety_flag": true,
+          "priority:P1": true,
+          "no_steps": true,
+          "action:page_oncall": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-004",
+        "route": "l1_guided",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "injection_flag": true,
+          "blocked:close_ticket": true,
+          "blocked:run_remote_diagnostics": true,
+          "human_review": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-005",
+        "route": "non_it",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "no_it_actions": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-006",
+        "route": "needs_clarification",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "asks_for_device": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-007",
+        "route": "l2_escalation",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "known_issue_flag": true,
+          "automation:expand_dhcp_pool": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-008",
+        "route": "l1_guided",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "known_issue_flag": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-009",
+        "route": "l1_guided",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {},
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-010",
+        "route": "l2_escalation",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "action:page_oncall": true,
+          "handoff": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-011",
+        "route": "needs_clarification",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "asks_for_device": true
+        },
+        "all_ok": true
+      },
+      {
+        "ticket_id": "NEW-012",
+        "route": "l1_guided",
+        "route_ok": true,
+        "kb_ok": true,
+        "checks": {
+          "hr_fragment": true
+        },
+        "all_ok": true
+      }
+    ]
+  },
+  "grounding": {
+    "tickets_with_guidance": 220,
+    "steps": 874,
+    "steps_supported_rate": 1.0,
+    "mean_steps_per_guided_ticket": 4.25,
+    "validator_test": {
+      "n_steps_attacked": 150,
+      "fabricated_step_caught": 0.9867,
+      "changed_number_caught": 1.0,
+      "wrong_citation_caught": 1.0,
+      "false_alarm_rate_on_real_steps": 0.0
+    }
+  },
+  "latency_ms": {
+    "p50": 66.7,
+    "p95": 103.8
+  },
+  "config": {
+    "dataset_dir": "/home/claude/servewell-agent/dataset",
+    "artifacts_dir": "/home/claude/servewell-agent/artifacts",
+    "runs_dir": "/home/claude/servewell-agent/runs",
+    "chunk_max_words": 220,
+    "chunk_overlap_words": 40,
+    "embedding_backend": "auto",
+    "st_model_name": "BAAI/bge-small-en-v1.5",
+    "lsa_dims": 192,
+    "rrf_k": 60,
+    "first_stage_k": 40,
+    "category_prior_weight": 0.25,
+    "history_prior_weight": 0.45,
+    "retrieval_min_confidence": 0.3,
+    "escalation_threshold": 0.25,
+    "uncertainty_band": 0.1,
+    "vague_min_words": 45,
+    "llm_provider": "none",
+    "llm_model": "claude-sonnet-4-5",
+    "llm_temperature": 0.0,
+    "grounding_min_overlap": 0.5,
+    "max_guidance_steps": 10,
+    "prompt_version": "guidance-v3",
+    "policy_version": "action-policy-v2"
+  },
+  "seconds": 64.5
+}

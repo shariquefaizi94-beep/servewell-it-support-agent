@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NEW-001",
+  "submitted_by": "Priya Nair",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P2",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0001",
+  "store_name": "ServeWell - Banjara Hills",
+  "category": "POS",
+  "subcategory": "Terminal Startup",
+  "asset_id": "POS-0001-T1",
+  "system_version": "FoodTech POS v5.1.0",
+  "subject": "POS terminal 1 won't start after power cut",
+  "description": "We had a power cut at 9:40 this morning. When power came back, POS terminal 1 shows a black screen and the power light blinks amber. Terminal 2 is fine. We have not tried anything yet. Breakfast customers are queueing."
+}

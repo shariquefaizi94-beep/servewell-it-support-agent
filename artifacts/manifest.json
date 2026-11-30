@@ -1,0 +1,39 @@
+{
+  "built_at": "2026-11-18T12:56:19",
+  "kb_sha256": "91f1b65058a5ca5b",
+  "n_chunks": 826,
+  "embedder": "lsa-tfidf-svd",
+  "router": {
+    "n_train": 220,
+    "cv_accuracy_mean": 0.8727,
+    "cv_accuracy_std": 0.053,
+    "cv_brier": 0.0981
+  },
+  "holdout_size": 0,
+  "config": {
+    "dataset_dir": "/home/claude/servewell-agent/dataset",
+    "artifacts_dir": "/home/claude/servewell-agent/artifacts",
+    "runs_dir": "/home/claude/servewell-agent/runs",
+    "chunk_max_words": 220,
+    "chunk_overlap_words": 40,
+    "embedding_backend": "auto",
+    "st_model_name": "BAAI/bge-small-en-v1.5",
+    "lsa_dims": 192,
+    "rrf_k": 60,
+    "first_stage_k": 40,
+    "category_prior_weight": 0.25,
+    "history_prior_weight": 0.45,
+    "retrieval_min_confidence": 0.3,
+    "escalation_threshold": 0.25,
+    "uncertainty_band": 0.1,
+    "vague_min_words": 45,
+    "llm_provider": "none",
+    "llm_model": "claude-sonnet-4-5",
+    "llm_temperature": 0.0,
+    "grounding_min_overlap": 0.5,
+    "max_guidance_steps": 10,
+    "prompt_version": "guidance-v3",
+    "policy_version": "action-policy-v2"
+  },
+  "seconds": 3.4
+}

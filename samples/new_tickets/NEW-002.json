@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NEW-002",
+  "submitted_by": "Arjun Rao",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P3",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0002",
+  "store_name": "ServeWell - Kukatpally",
+  "category": "Printers",
+  "subcategory": "Printer Offline",
+  "asset_id": "PRN-0002-P1",
+  "system_version": "StarMC Print v2 v3.0",
+  "subject": "Receipt printer showing offline on POS",
+  "description": "Receipt printer at the main counter shows 'Printer Offline' in the POS since lunch. It is powered on, USB cable connected to the terminal. Print jobs are queuing but nothing comes out."
+}

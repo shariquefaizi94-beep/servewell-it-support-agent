@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NEW-003",
+  "submitted_by": "Arjun Rao",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P3",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0002",
+  "store_name": "ServeWell - Kukatpally",
+  "category": "Soft Serve",
+  "subcategory": "Motor Alarm",
+  "asset_id": "SSM-0002-01",
+  "system_version": "CreamTech SC-300 v3.1",
+  "subject": "Soft serve machine burning smell and sparks",
+  "description": "The soft serve machine started making a grinding noise and there is a burning smell from the back panel. One of the staff saw sparks near the plug. We stopped using it."
+}

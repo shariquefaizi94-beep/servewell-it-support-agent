@@ -1,0 +1,27 @@
+{
+  "ticket_id": "NEW-010",
+  "submitted_by": "Arjun Rao",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P1",
+  "tags": [],
+  "escalation_flag": true,
+  "related_tickets": [],
+  "ticket_history": [
+    {
+      "timestamp": "2026-11-18T10:12:00+05:30",
+      "actor": "L1 Agent",
+      "note": "Store confirmed router dead after power cycle and outlet swap. Suspected hardware/PSU failure. Escalation to L2 network team recommended."
+    }
+  ],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0002",
+  "store_name": "ServeWell - Kukatpally",
+  "category": "Wi-Fi / Network",
+  "subcategory": "Router Offline",
+  "asset_id": "RTR-0002-01",
+  "system_version": "Cisco SG350 15.2.1",
+  "subject": "Whole store offline - router has no lights",
+  "description": "Entire store is offline: all POS terminals, kiosk and Wi-Fi are down. The router has no lights at all. We already power-cycled it, tried a different power outlet and checked the cables are secure; still no power LED. No card payments possible."
+}

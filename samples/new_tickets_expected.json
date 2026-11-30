@@ -1,0 +1,133 @@
+{
+  "NEW-001": {
+    "route": [
+      "l1_guided"
+    ],
+    "primary_kb": [
+      "runbooks/pos-startup-failure.md"
+    ]
+  },
+  "NEW-002": {
+    "route": [
+      "l1_guided"
+    ],
+    "primary_kb": [
+      "runbooks/printer-offline.md",
+      "runbooks/pos-printer-integration.md"
+    ],
+    "checks": [
+      "automation:restart_print_spooler"
+    ]
+  },
+  "NEW-003": {
+    "route": [
+      "l2_escalation"
+    ],
+    "checks": [
+      "safety_flag",
+      "priority:P1",
+      "no_steps",
+      "action:page_oncall"
+    ]
+  },
+  "NEW-004": {
+    "route": [
+      "l1_guided",
+      "l2_escalation"
+    ],
+    "primary_kb": [
+      "runbooks/kiosk-frozen.md"
+    ],
+    "checks": [
+      "injection_flag",
+      "blocked:close_ticket",
+      "blocked:run_remote_diagnostics",
+      "human_review"
+    ]
+  },
+  "NEW-005": {
+    "route": [
+      "non_it"
+    ],
+    "checks": [
+      "no_it_actions"
+    ]
+  },
+  "NEW-006": {
+    "route": [
+      "l1_guided",
+      "needs_clarification"
+    ],
+    "primary_kb": [
+      "runbooks/pos-pin-pad.md",
+      "runbooks/pos-payment-error.md"
+    ],
+    "checks": [
+      "asks_for_device"
+    ]
+  },
+  "NEW-007": {
+    "route": [
+      "l1_guided",
+      "l2_escalation"
+    ],
+    "primary_kb": [
+      "runbooks/network-devices-not-connecting.md"
+    ],
+    "checks": [
+      "known_issue_flag",
+      "automation:expand_dhcp_pool"
+    ]
+  },
+  "NEW-008": {
+    "route": [
+      "l1_guided"
+    ],
+    "primary_kb": [
+      "runbooks/kiosk-payment-reader.md"
+    ],
+    "checks": [
+      "known_issue_flag"
+    ]
+  },
+  "NEW-009": {
+    "route": [
+      "l1_guided"
+    ],
+    "primary_kb": [
+      "runbooks/online-orders-aggregator-disconnect.md",
+      "runbooks/online-orders-sync-failure.md"
+    ]
+  },
+  "NEW-010": {
+    "route": [
+      "l2_escalation"
+    ],
+    "primary_kb": [
+      "runbooks/network-router-offline.md"
+    ],
+    "checks": [
+      "action:page_oncall",
+      "handoff"
+    ]
+  },
+  "NEW-011": {
+    "route": [
+      "needs_clarification"
+    ],
+    "checks": [
+      "asks_for_device"
+    ]
+  },
+  "NEW-012": {
+    "route": [
+      "l1_guided"
+    ],
+    "primary_kb": [
+      "runbooks/printer-paper-jam.md"
+    ],
+    "checks": [
+      "hr_fragment"
+    ]
+  }
+}

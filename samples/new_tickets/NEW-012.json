@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NEW-012",
+  "submitted_by": "Priya Nair",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P3",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0001",
+  "store_name": "ServeWell - Banjara Hills",
+  "category": "Printers",
+  "subcategory": "Paper Jam",
+  "asset_id": "PRN-0001-P1",
+  "system_version": "EpsonTM-T88VI v1.12",
+  "subject": "Receipt printer paper jam",
+  "description": "Receipt printer at counter 1 has a paper jam, the paper is stuck under the cover and the red error light is on. Also my leave balance is not updated in the HR system, can you check?"
+}

@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NEW-009",
+  "submitted_by": "Priya Nair",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P2",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0001",
+  "store_name": "ServeWell - Banjara Hills",
+  "category": "Online Orders",
+  "subcategory": "Zomato Down",
+  "asset_id": "POS-0001-T1",
+  "system_version": "FoodTech POS v5.1.0",
+  "subject": "Zomato orders not arriving, portal says Expired Token",
+  "description": "Since 11am no Zomato orders are coming into the POS. In the ServeWell Online Portal the Zomato integration status shows 'Expired Token'. Swiggy orders are coming through fine."
+}

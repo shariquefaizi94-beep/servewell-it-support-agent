@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NEW-008",
+  "submitted_by": "Kiran",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P3",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0025",
+  "store_name": "ServeWell - Store 25",
+  "category": "Kiosks",
+  "subcategory": "Payment Reader",
+  "asset_id": "KSK-0025-01",
+  "system_version": "ServeWell Kiosk v2.0",
+  "subject": "Kiosk card reader times out first thing in the morning",
+  "description": "Every morning the kiosk payment reader times out on the first few orders after the kiosk has been idle overnight in sleep. After a few attempts it starts working. Customers abandon their orders."
+}

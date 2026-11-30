@@ -1,0 +1,10 @@
+# core (all the POC needs; no GPU, no network, no API key)
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+rich>=13          # CLI rendering (optional — falls back to JSON)
+streamlit>=1.35   # demo UI (optional)
+pytest>=8         # tests
+matplotlib>=3.8   # eval charts
+# optional upgrades
+# sentence-transformers>=3.0   # dense embeddings (BAAI/bge-small-en-v1.5); auto-detected

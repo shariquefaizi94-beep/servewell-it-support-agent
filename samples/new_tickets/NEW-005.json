@@ -1,0 +1,19 @@
+{
+  "ticket_id": "NEW-005",
+  "submitted_by": "Ritu",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P3",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0012",
+  "store_name": "ServeWell - Gachibowli",
+  "category": "POS",
+  "subcategory": "Other",
+  "subject": "Payslip and leave balance wrong",
+  "description": "My payslip for October shows the wrong salary and my leave balance is not updated after my sick leave. Please correct my attendance records before payroll closes."
+}

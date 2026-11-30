@@ -1,0 +1,21 @@
+{
+  "ticket_id": "NEW-007",
+  "submitted_by": "Manoj",
+  "contact_phone": "+91-90000-00000",
+  "date_opened": "2026-11-18T10:05:00+05:30",
+  "priority": "P3",
+  "tags": [],
+  "escalation_flag": false,
+  "related_tickets": [],
+  "ticket_history": [],
+  "resolution_notes": null,
+  "status": "Open",
+  "store_id": "SW-0006",
+  "store_name": "ServeWell - Store 6",
+  "category": "Wi-Fi / Network",
+  "subcategory": "DHCP",
+  "asset_id": "RTR-0006-01",
+  "system_version": "NetLink NL-3000 v2.1",
+  "subject": "New staff tablets cannot get an IP address",
+  "description": "We added 6 new staff tablets today. They connect to the Wi-Fi but show 'No IP address' / DHCP failed. We now have around 45 devices on the network. The POS terminals and kitchen display still work."
+}
