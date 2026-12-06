@@ -72,7 +72,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build image
         run: |
-          docker build --pull -f Dockerfile \
+          docker build --pull --provenance=false --sbom=false -f Dockerfile \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.description=ServeWell: offline agentic L1 IT-support agent with grounded, cited runbook steps." \
             --label "org.opencontainers.image.version=$VERSION" \
