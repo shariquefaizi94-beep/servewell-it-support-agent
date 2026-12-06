@@ -1,6 +1,7 @@
 # ServeWell IT Support Agent Suite — POC
 
 [![Stars](https://img.shields.io/github/stars/shariquefaizi94-beep/servewell-it-support-agent?style=social)](https://github.com/shariquefaizi94-beep/servewell-it-support-agent/stargazers)
+[![Release](https://img.shields.io/github/v/release/shariquefaizi94-beep/servewell-it-support-agent?logo=github)](https://github.com/shariquefaizi94-beep/servewell-it-support-agent/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Offline](https://img.shields.io/badge/runs-offline%2C_no_API_key-159579)
 ![Grounding](https://img.shields.io/badge/grounded_steps-100%25-159579)
@@ -138,6 +139,12 @@ The first matching rule wins, and the escalation model is consulted only after e
 <sub>Made with [Archify](https://github.com/tt-a1i/archify); each step links to the code that implements it in [`assets/diagrams/triage-workflow.archify.json`](assets/diagrams/triage-workflow.archify.json).</sub>
 
 ## Running it
+
+Fastest, with no Python setup: run the published container.
+
+```bash
+docker run --rm ghcr.io/shariquefaizi94-beep/servewell ticket --text "Receipt printer offline at counter 2" --store SW-0012
+```
 
 ```bash
 python run.py ticket INC-00015                                   # any ticket in ITSM history
