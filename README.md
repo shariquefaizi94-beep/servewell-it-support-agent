@@ -124,6 +124,19 @@ Every run writes `runs/traces/<ticket>__<trace>.jsonl`: one span per agent with 
 
 ---
 
+### How a ticket is routed
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/triage-workflow-dark.svg">
+    <img src="assets/diagrams/triage-workflow-light.svg" alt="ServeWell triage rules, checked in order: an HR or personal request goes to Non-IT; a safety hazard goes to L2 at priority P1; an unsupported system goes to L2; a vague ticket goes to Clarify; a ticket where L1 steps were already tried, or that recurs after a fix, goes to L2; otherwise the escalation model sends high-probability tickets, or tickets with no confident runbook, to L2 and the rest to L1 guided." width="820">
+  </picture>
+</p>
+
+The first matching rule wins, and the escalation model is consulted only after every hard rule has passed. Near the threshold, or when a ticket contains instruction-like text, the decision is flagged for a human triager.
+
+<sub>Made with [Archify](https://github.com/tt-a1i/archify); each step links to the code that implements it in [`assets/diagrams/triage-workflow.archify.json`](assets/diagrams/triage-workflow.archify.json).</sub>
+
 ## Running it
 
 ```bash

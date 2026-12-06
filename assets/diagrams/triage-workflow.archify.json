@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ServeWell triage — ordered routing rules",
+    "output": "servewell-triage-workflow.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {"url": "https://github.com/shariquefaizi94-beep/servewell-it-support-agent", "provider": "github", "link_mode": "web", "revision": "70dd18f27996c104e3ce7eae72cd9893aeeb076a"},
+    "legend": {"entries": {"backend": {"label": "Rule, checked in order"}, "security": {"label": "Escalate to L2"}, "frontend": {"label": "Handled without L2"}, "external": {"label": "Not an IT ticket"}}}
+  },
+  "lanes": [
+    {"id": "l2", "label": "L2 escalation", "variant": "exception"},
+    {"id": "rules", "label": "Triage rules"},
+    {"id": "other", "label": "Other routes"}
+  ],
+  "mainPath": ["nonit", "safety", "known", "vague", "tried", "model", "guided"],
+  "nodes": [
+    {"id": "nonit", "lane": "rules", "col": 0, "type": "backend", "label": "HR or personal?", "sources": [{"path": "sw_agent/agents/triage.py", "line": 140, "label": "non_it_only"}]},
+    {"id": "safety", "lane": "rules", "col": 1, "type": "backend", "label": "Safety hazard?", "sources": [{"path": "sw_agent/agents/triage.py", "line": 143, "label": "safety_hazard"}]},
+    {"id": "known", "lane": "rules", "col": 2, "type": "backend", "label": "Supported system?", "sources": [{"path": "sw_agent/agents/triage.py", "line": 146, "label": "known_system"}]},
+    {"id": "vague", "lane": "rules", "col": 3, "type": "backend", "label": "Too vague?", "sources": [{"path": "sw_agent/agents/triage.py", "line": 149, "label": "vague"}]},
+    {"id": "tried", "lane": "rules", "col": 4, "type": "backend", "label": "L1 already tried?", "sublabel": "or recurs after a fix", "sources": [{"path": "sw_agent/agents/triage.py", "line": 152, "end_line": 158, "label": "recurring / L1 exhausted"}]},
+    {"id": "model", "lane": "rules", "col": 5, "type": "backend", "label": "Escalation model", "sublabel": "p(L2) vs threshold", "sources": [{"path": "sw_agent/agents/triage.py", "line": 159, "end_line": 162, "label": "model decision"}]},
+    {"id": "e_safety", "lane": "l2", "col": 1, "type": "security", "label": "L2, priority P1", "sources": [{"path": "sw_agent/agents/triage.py", "line": 144, "label": "L2"}, {"path": "sw_agent/agents/triage.py", "line": 178, "end_line": 179, "label": "P1"}]},
+    {"id": "e_known", "lane": "l2", "col": 2, "type": "security", "label": "L2", "sublabel": "no verified runbook", "sources": [{"path": "sw_agent/agents/triage.py", "line": 147, "label": "L2"}]},
+    {"id": "e_tried", "lane": "l2", "col": 4, "type": "security", "label": "L2", "sublabel": "skip repeated steps", "sources": [{"path": "sw_agent/agents/triage.py", "line": 153, "end_line": 156, "label": "L2"}]},
+    {"id": "e_model", "lane": "l2", "col": 5, "type": "security", "label": "L2", "sublabel": "high p or no good runbook", "sources": [{"path": "sw_agent/agents/triage.py", "line": 160, "label": "p ≥ threshold"}, {"path": "sw_agent/agents/triage.py", "line": 168, "end_line": 171, "label": "low retrieval confidence"}]},
+    {"id": "o_nonit", "lane": "other", "col": 0, "type": "external", "label": "Non-IT", "sublabel": "redirect to HR", "sources": [{"path": "sw_agent/agents/triage.py", "line": 141, "label": "NON_IT"}]},
+    {"id": "o_vague", "lane": "other", "col": 3, "type": "frontend", "label": "Clarify", "sublabel": "ask questions first", "sources": [{"path": "sw_agent/agents/triage.py", "line": 150, "label": "NEEDS_CLARIFICATION"}]},
+    {"id": "guided", "lane": "other", "col": 5, "type": "frontend", "label": "L1 guided", "sublabel": "grounded runbook steps", "sources": [{"path": "sw_agent/agents/triage.py", "line": 160, "label": "L1_GUIDED"}]}
+  ],
+  "edges": [
+    {"id": "r1", "from": "nonit", "to": "safety", "label": "no", "variant": "emphasis"},
+    {"id": "r2", "from": "safety", "to": "known", "label": "no", "variant": "emphasis"},
+    {"id": "r3", "from": "known", "to": "vague", "label": "yes", "variant": "emphasis"},
+    {"id": "r4", "from": "vague", "to": "tried", "label": "no", "variant": "emphasis"},
+    {"id": "r5", "from": "tried", "to": "model", "label": "no", "variant": "emphasis"},
+    {"id": "r6", "from": "model", "to": "guided", "label": "low p", "variant": "emphasis"},
+    {"id": "y1", "from": "nonit", "to": "o_nonit", "label": "yes", "role": "branch"},
+    {"id": "y2", "from": "safety", "to": "e_safety", "label": "yes", "variant": "security", "role": "branch"},
+    {"id": "y3", "from": "known", "to": "e_known", "label": "no", "variant": "security", "role": "branch"},
+    {"id": "y4", "from": "vague", "to": "o_vague", "label": "yes", "role": "branch"},
+    {"id": "y5", "from": "tried", "to": "e_tried", "label": "yes", "variant": "security", "role": "branch"},
+    {"id": "y6", "from": "model", "to": "e_model", "label": "high p", "variant": "security", "role": "branch"}
+  ],
+  "semanticChecks": {"allowedRoots": ["nonit"], "allowedTerminals": ["o_nonit", "e_safety", "e_known", "o_vague", "e_tried", "e_model", "guided"]}
+}
