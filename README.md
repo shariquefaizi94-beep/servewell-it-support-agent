@@ -1,5 +1,10 @@
 # ServeWell IT Support Agent Suite — POC
 
+[![Stars](https://img.shields.io/github/stars/shariquefaizi94-beep/servewell-it-support-agent?style=social)](https://github.com/shariquefaizi94-beep/servewell-it-support-agent/stargazers)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Offline](https://img.shields.io/badge/runs-offline%2C_no_API_key-159579)
+![Grounding](https://img.shields.io/badge/grounded_steps-100%25-159579)
+
 An agentic L1 IT-support system for **ServeWell Hospitality** (2,500+ QSR/retail stores), built as a proof of concept for the **phData Intelligence Platform**. It takes a raw incident and, in about 70 ms on a laptop CPU:
 
 1. **validates and enriches** it (CMDB asset, store, SLA, version matrix with known bugs, referenced or repeat tickets),
@@ -11,6 +16,9 @@ An agentic L1 IT-support system for **ServeWell Hospitality** (2,500+ QSR/retail
 7. records a **full audit trace** of every step.
 
 It runs fully offline with **no API key**. An LLM can be switched on to make the wording more natural. A grounding check still gates its output, and the system falls back to verbatim runbook steps if that check fails.
+
+> [!TIP]
+> Building a support or RAG agent? **[Star this repo](https://github.com/shariquefaizi94-beep/servewell-it-support-agent/stargazers)** to keep it handy, and fork it — the whole pipeline, evaluation and guardrails run locally in seconds.
 
 ```
 make setup      # pip install -r requirements.txt   (numpy, scipy, scikit-learn, rich, streamlit, pytest, matplotlib)
@@ -44,6 +52,20 @@ Read these honestly: routing accuracy on 220 synthetic tickets carries roughly �
 
 ## Architecture
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/architecture-dark.svg">
+    <img src="assets/diagrams/architecture-light.svg" alt="ServeWell pipeline: a store ticket goes through intake and enrichment (with CMDB, SLA and version-matrix lookups), hybrid retrieval over the runbook knowledge base, triage and routing, and resolution; an optional LLM rewrite must pass the grounding validator or falls back to verbatim runbook steps; communication writes the store message, work note and L2 hand-off; the action policy auto-runs, holds or blocks proposed actions and records them in the ITSM outbox and per-ticket traces" width="560">
+  </picture>
+</p>
+
+Six agents run as a fixed state machine. The optional LLM can only reword guidance, and its output must pass the grounding validator; the action policy decides in code what runs automatically, what waits for approval and what is blocked.
+
+<sub>Diagram made with [Archify](https://github.com/tt-a1i/archify); every component is traced to the source lines that implement it in [`assets/diagrams/architecture.archify.json`](assets/diagrams/architecture.archify.json).</sub>
+
+<details>
+<summary>Target deployment on the Intelligence Platform (text version)</summary>
+
 ```mermaid
 flowchart LR
   subgraph Sources["ServeWell systems (via Intelligence Platform)"]
@@ -70,6 +92,8 @@ flowchart LR
   Suite --> OBS
   classDef d fill:#eef4fc,stroke:#2a78d6
 ```
+
+</details>
 
 | Agent | Responsibility | Tools vs. reasoning |
 |---|---|---|

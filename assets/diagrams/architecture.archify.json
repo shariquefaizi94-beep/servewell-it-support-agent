@@ -1,0 +1,347 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "ServeWell IT Support Agent \u2014 grounded, policy-gated L1 pipeline",
+  "output": "servewell-architecture.html",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "repository": {
+   "url": "https://github.com/shariquefaizi94-beep/servewell-it-support-agent",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "fef494ab180717542f0e67c68eb47475a9435aa9"
+  }
+ },
+ "layout": {
+  "mode": "grid",
+  "cellW": 210,
+  "cellH": 64,
+  "gapX": 110,
+  "gapY": 48
+ },
+ "components": [
+  {
+   "id": "ticket",
+   "type": "external",
+   "label": "Store ticket",
+   "sublabel": "ITSM incident",
+   "row": 0,
+   "col": 0,
+   "size": [
+    200,
+    64
+   ]
+  },
+  {
+   "id": "intake",
+   "type": "backend",
+   "label": "1 Intake & enrichment",
+   "sublabel": "CMDB, SLA, known bugs",
+   "row": 1,
+   "col": 0,
+   "size": [
+    200,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/agents/intake.py",
+     "line": 42,
+     "label": "IntakeAgent"
+    },
+    {
+     "path": "sw_agent/guardrails/detectors.py",
+     "line": 105,
+     "label": "injection detector"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "type": "database",
+   "label": "Data service",
+   "sublabel": "CMDB \u00b7 SLA \u00b7 version matrix",
+   "row": 1,
+   "col": 1,
+   "size": [
+    210,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/platform/data_service.py",
+     "line": 32,
+     "label": "DataService"
+    }
+   ]
+  },
+  {
+   "id": "retrieval",
+   "type": "backend",
+   "label": "2 Hybrid retrieval",
+   "sublabel": "BM25 + dense + RRF",
+   "row": 2,
+   "col": 0,
+   "size": [
+    200,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/retrieval/index.py",
+     "line": 117,
+     "label": "KBIndex"
+    }
+   ]
+  },
+  {
+   "id": "kb",
+   "type": "database",
+   "label": "Runbook KB",
+   "sublabel": "runbooks \u00b7 FAQs \u00b7 SOPs",
+   "row": 2,
+   "col": 1,
+   "size": [
+    210,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/retrieval/chunker.py",
+     "line": 153,
+     "label": "load_kb()"
+    }
+   ]
+  },
+  {
+   "id": "triage",
+   "type": "backend",
+   "label": "3 Triage & routing",
+   "sublabel": "rules + escalation model",
+   "row": 3,
+   "col": 0,
+   "size": [
+    200,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/agents/triage.py",
+     "line": 127,
+     "end_line": 131,
+     "label": "TriageAgent"
+    }
+   ]
+  },
+  {
+   "id": "resolver",
+   "type": "backend",
+   "label": "4 Resolution",
+   "sublabel": "cited step-by-step guidance",
+   "row": 4,
+   "col": 0,
+   "size": [
+    200,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/agents/resolver.py",
+     "line": 115,
+     "end_line": 211,
+     "label": "Resolver"
+    }
+   ]
+  },
+  {
+   "id": "llm",
+   "type": "cloud",
+   "label": "Optional LLM",
+   "sublabel": "rewording only",
+   "row": 4,
+   "col": 1,
+   "size": [
+    210,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/llm.py",
+     "line": 25,
+     "label": "LLMClient"
+    }
+   ]
+  },
+  {
+   "id": "grounding",
+   "type": "security",
+   "label": "Grounding validator",
+   "sublabel": "else verbatim runbook",
+   "row": 5,
+   "col": 1,
+   "size": [
+    210,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/guardrails/grounding.py",
+     "line": 30,
+     "label": "validate_steps()"
+    }
+   ]
+  },
+  {
+   "id": "comms",
+   "type": "backend",
+   "label": "5 Communication",
+   "sublabel": "store \u00b7 work note \u00b7 L2 hand-off",
+   "row": 5,
+   "col": 0,
+   "size": [
+    200,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/agents/communicator.py",
+     "line": 28,
+     "label": "requester_message()"
+    },
+    {
+     "path": "sw_agent/agents/communicator.py",
+     "line": 134,
+     "label": "l2_handoff()"
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "type": "security",
+   "label": "6 Action policy",
+   "sublabel": "auto \u00b7 approval \u00b7 blocked",
+   "row": 6,
+   "col": 0,
+   "size": [
+    200,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/platform/itsm.py",
+     "line": 44,
+     "label": "ActionPolicy"
+    }
+   ]
+  },
+  {
+   "id": "outbox",
+   "type": "database",
+   "label": "ITSM outbox + traces",
+   "sublabel": "JSONL audit per ticket",
+   "row": 6,
+   "col": 1,
+   "size": [
+    210,
+    64
+   ],
+   "sources": [
+    {
+     "path": "sw_agent/platform/itsm.py",
+     "line": 93,
+     "label": "itsm_outbox.jsonl"
+    },
+    {
+     "path": "sw_agent/platform/audit.py",
+     "line": 38,
+     "label": "trace file"
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "t-i",
+   "from": "ticket",
+   "to": "intake",
+   "label": "raw ticket",
+   "variant": "emphasis"
+  },
+  {
+   "id": "i-d",
+   "from": "intake",
+   "to": "data",
+   "label": "lookups"
+  },
+  {
+   "id": "i-r",
+   "from": "intake",
+   "to": "retrieval",
+   "label": "signals",
+   "variant": "emphasis"
+  },
+  {
+   "id": "r-kb",
+   "from": "retrieval",
+   "to": "kb",
+   "label": "search"
+  },
+  {
+   "id": "r-t",
+   "from": "retrieval",
+   "to": "triage",
+   "label": "ranked runbooks",
+   "variant": "emphasis"
+  },
+  {
+   "id": "t-res",
+   "from": "triage",
+   "to": "resolver",
+   "label": "route",
+   "variant": "emphasis"
+  },
+  {
+   "id": "res-llm",
+   "from": "resolver",
+   "to": "llm",
+   "label": "rewrite",
+   "variant": "dashed"
+  },
+  {
+   "id": "llm-g",
+   "from": "llm",
+   "to": "grounding",
+   "label": "check",
+   "variant": "security"
+  },
+  {
+   "id": "res-c",
+   "from": "resolver",
+   "to": "comms",
+   "label": "steps",
+   "variant": "emphasis"
+  },
+  {
+   "id": "c-p",
+   "from": "comms",
+   "to": "policy",
+   "label": "proposed actions",
+   "variant": "emphasis"
+  },
+  {
+   "id": "p-o",
+   "from": "policy",
+   "to": "outbox",
+   "label": "decision",
+   "variant": "security"
+  },
+  {
+   "id": "g-c",
+   "from": "grounding",
+   "to": "comms",
+   "label": "pass / fallback",
+   "variant": "security"
+  }
+ ]
+}
